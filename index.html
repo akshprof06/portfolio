@@ -1,0 +1,570 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Akshara S PA — Software Engineer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Mono:wght@300;400;500&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --ink: #0e0e0d;
+    --ink-muted: #6b6b65;
+    --ink-faint: #b0afa8;
+    --paper: #f7f6f2;
+    --paper-off: #efede7;
+    --accent: #1a3a5c;
+    --accent-light: #e8eef5;
+    --rule: rgba(14,14,13,0.1);
+    --mono: 'DM Mono', monospace;
+    --serif: 'DM Serif Display', serif;
+    --sans: 'DM Sans', sans-serif;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--paper);
+    color: var(--ink);
+    font-family: var(--sans);
+    font-weight: 300;
+    font-size: 16px;
+    line-height: 1.7;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* ── NAV ─────────────────────────────────────────── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 1.25rem 3rem;
+    background: rgba(247,246,242,0.85);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--rule);
+  }
+  .nav-logo {
+    font-family: var(--mono);
+    font-size: 13px;
+    font-weight: 400;
+    color: var(--ink-muted);
+    letter-spacing: 0.04em;
+  }
+  .nav-logo span { color: var(--ink); font-weight: 500; }
+  nav ul { list-style: none; display: flex; gap: 2.5rem; }
+  nav ul a {
+    font-family: var(--mono);
+    font-size: 12px;
+    letter-spacing: 0.06em;
+    color: var(--ink-muted);
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+  nav ul a:hover { color: var(--ink); }
+
+  /* ── LAYOUT ──────────────────────────────────────── */
+  .container { max-width: 860px; margin: 0 auto; padding: 0 2rem; }
+
+  section { padding: 6rem 0; }
+  section + section { border-top: 1px solid var(--rule); }
+
+  /* ── HERO ────────────────────────────────────────── */
+  #hero {
+    padding-top: 10rem;
+    padding-bottom: 6rem;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero-eyebrow {
+    font-family: var(--mono);
+    font-size: 12px;
+    font-weight: 400;
+    letter-spacing: 0.12em;
+    color: var(--ink-muted);
+    margin-bottom: 1.5rem;
+    opacity: 0;
+    animation: fadeUp 0.6s 0.1s forwards;
+  }
+  .hero-name {
+    font-family: var(--serif);
+    font-size: clamp(3rem, 6vw, 5rem);
+    font-weight: 400;
+    line-height: 1.05;
+    letter-spacing: -0.01em;
+    margin-bottom: 1.5rem;
+    opacity: 0;
+    animation: fadeUp 0.7s 0.2s forwards;
+  }
+  .hero-name em {
+    font-style: italic;
+    color: var(--accent);
+  }
+  .hero-tagline {
+    font-size: 1.1rem;
+    font-weight: 300;
+    color: var(--ink-muted);
+    max-width: 520px;
+    line-height: 1.65;
+    margin-bottom: 2.5rem;
+    opacity: 0;
+    animation: fadeUp 0.7s 0.35s forwards;
+  }
+  .hero-tags {
+    display: flex; flex-wrap: wrap; gap: 8px;
+    margin-bottom: 3rem;
+    opacity: 0;
+    animation: fadeUp 0.7s 0.45s forwards;
+  }
+  .tag {
+    font-family: var(--mono);
+    font-size: 11px;
+    font-weight: 400;
+    letter-spacing: 0.05em;
+    padding: 5px 12px;
+    border: 1px solid var(--rule);
+    border-radius: 2px;
+    color: var(--ink-muted);
+    background: var(--paper-off);
+  }
+  .tag.highlight {
+    background: var(--accent-light);
+    border-color: rgba(26,58,92,0.2);
+    color: var(--accent);
+  }
+  .hero-cta {
+    display: flex; gap: 1rem; flex-wrap: wrap;
+    opacity: 0;
+    animation: fadeUp 0.7s 0.55s forwards;
+  }
+  .btn {
+    font-family: var(--mono);
+    font-size: 12px;
+    letter-spacing: 0.06em;
+    padding: 11px 24px;
+    border-radius: 2px;
+    text-decoration: none;
+    transition: all 0.2s;
+    cursor: pointer;
+    border: none;
+  }
+  .btn-primary {
+    background: var(--ink);
+    color: var(--paper);
+  }
+  .btn-primary:hover { background: var(--accent); }
+  .btn-outline {
+    background: transparent;
+    color: var(--ink);
+    border: 1px solid var(--rule);
+  }
+  .btn-outline:hover { border-color: var(--ink); }
+
+  /* decorative background grid */
+  .hero-grid {
+    position: absolute; right: -60px; top: 80px;
+    width: 380px; height: 380px;
+    opacity: 0.035;
+    background-image:
+      linear-gradient(var(--ink) 1px, transparent 1px),
+      linear-gradient(90deg, var(--ink) 1px, transparent 1px);
+    background-size: 32px 32px;
+    pointer-events: none;
+  }
+
+  /* ── ABOUT ───────────────────────────────────────── */
+  .two-col {
+    display: grid;
+    grid-template-columns: 1fr 1.6fr;
+    gap: 4rem;
+    align-items: start;
+  }
+  .section-label {
+    font-family: var(--mono);
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.12em;
+    color: var(--ink-faint);
+    text-transform: uppercase;
+    margin-bottom: 2rem;
+  }
+  .about-role {
+    font-family: var(--serif);
+    font-size: 1.6rem;
+    line-height: 1.3;
+    color: var(--ink);
+    margin-bottom: 1.25rem;
+  }
+  .about-body {
+    font-size: 0.95rem;
+    color: var(--ink-muted);
+    line-height: 1.8;
+  }
+  .about-body p + p { margin-top: 1rem; }
+  .about-meta { display: flex; flex-direction: column; gap: 1.5rem; }
+  .meta-item { }
+  .meta-key {
+    font-family: var(--mono);
+    font-size: 10px;
+    letter-spacing: 0.1em;
+    color: var(--ink-faint);
+    text-transform: uppercase;
+    margin-bottom: 4px;
+  }
+  .meta-val {
+    font-size: 0.9rem;
+    color: var(--ink);
+    font-weight: 400;
+  }
+
+  /* ── SKILLS ──────────────────────────────────────── */
+  .skills-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 1px;
+    background: var(--rule);
+    border: 1px solid var(--rule);
+  }
+  .skill-cell {
+    background: var(--paper);
+    padding: 1.75rem 2rem;
+  }
+  .skill-cell-head {
+    font-family: var(--mono);
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.1em;
+    color: var(--accent);
+    text-transform: uppercase;
+    margin-bottom: 1rem;
+    padding-bottom: 0.75rem;
+    border-bottom: 1px solid var(--rule);
+  }
+  .skill-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+  .skill-list li {
+    font-family: var(--mono);
+    font-size: 12px;
+    color: var(--ink-muted);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .skill-list li::before {
+    content: '';
+    width: 3px;
+    height: 3px;
+    border-radius: 50%;
+    background: var(--ink-faint);
+    flex-shrink: 0;
+  }
+  .skill-list li.featured {
+    color: var(--ink);
+    font-weight: 500;
+  }
+  .skill-list li.featured::before { background: var(--accent); }
+
+  /* ── PROJECTS (placeholder) ──────────────────────── */
+  .projects-placeholder {
+    border: 1px dashed var(--rule);
+    border-radius: 2px;
+    padding: 4rem 2rem;
+    text-align: center;
+  }
+  .projects-placeholder .ph-icon {
+    font-family: var(--mono);
+    font-size: 2rem;
+    color: var(--ink-faint);
+    margin-bottom: 1rem;
+  }
+  .projects-placeholder p {
+    font-family: var(--mono);
+    font-size: 12px;
+    color: var(--ink-faint);
+    letter-spacing: 0.06em;
+  }
+  .projects-placeholder .ph-sub {
+    font-size: 11px;
+    color: var(--ink-faint);
+    margin-top: 0.5rem;
+    opacity: 0.6;
+  }
+
+  /* ── CONTACT ─────────────────────────────────────── */
+  .contact-inner {
+    display: grid;
+    grid-template-columns: 1.4fr 1fr;
+    gap: 4rem;
+    align-items: start;
+  }
+  .contact-headline {
+    font-family: var(--serif);
+    font-size: 2.4rem;
+    line-height: 1.15;
+    margin-bottom: 1.5rem;
+  }
+  .contact-headline em { font-style: italic; color: var(--accent); }
+  .contact-links { display: flex; flex-direction: column; gap: 1rem; }
+  .contact-link {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-family: var(--mono);
+    font-size: 12px;
+    color: var(--ink-muted);
+    text-decoration: none;
+    padding: 0.75rem 0;
+    border-bottom: 1px solid var(--rule);
+    transition: color 0.2s;
+  }
+  .contact-link:hover { color: var(--ink); }
+  .contact-link .cl-label {
+    font-size: 10px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--ink-faint);
+    width: 60px;
+    flex-shrink: 0;
+  }
+
+  /* ── FOOTER ──────────────────────────────────────── */
+  footer {
+    border-top: 1px solid var(--rule);
+    padding: 2rem 0;
+  }
+  footer .container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  footer p {
+    font-family: var(--mono);
+    font-size: 11px;
+    color: var(--ink-faint);
+    letter-spacing: 0.04em;
+  }
+
+  /* ── ANIMATIONS ──────────────────────────────────── */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(18px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  .reveal {
+    opacity: 0;
+    transform: translateY(20px);
+    transition: opacity 0.6s ease, transform 0.6s ease;
+  }
+  .reveal.visible {
+    opacity: 1;
+    transform: none;
+  }
+
+  /* ── RESPONSIVE ──────────────────────────────────── */
+  @media (max-width: 680px) {
+    nav { padding: 1rem 1.25rem; }
+    nav ul { gap: 1.5rem; }
+    .two-col, .contact-inner { grid-template-columns: 1fr; gap: 2rem; }
+    .hero-grid { display: none; }
+    section { padding: 4rem 0; }
+    #hero { padding-top: 7rem; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo"><span>Akshara S PA</span> / portfolio</div>
+  <ul>
+    <li><a href="#about">about</a></li>
+    <li><a href="#skills">skills</a></li>
+    <li><a href="#projects">projects</a></li>
+    <li><a href="#contact">contact</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-grid"></div>
+  <div class="container">
+    <p class="hero-eyebrow">Software Engineer · Bengaluru, India</p>
+    <h1 class="hero-name">
+      Building systems<br>that <em>think</em>.
+    </h1>
+    <p class="hero-tagline">
+      Full-stack engineer at JPMorgan Chase, working on client onboarding &amp; servicing for Global Banking. Specialising in graph databases, AI tooling, and developer productivity.
+    </p>
+    <div class="hero-tags">
+      <span class="tag highlight">React</span>
+      <span class="tag highlight">Java Spring Boot</span>
+      <span class="tag highlight">Neo4j</span>
+      <span class="tag highlight">MCP</span>
+      <span class="tag">CIB · Global Banking</span>
+      <span class="tag">AI Productivity</span>
+      <span class="tag">Graph Databases</span>
+    </div>
+    <div class="hero-cta">
+      <a href="#projects" class="btn btn-primary">view projects</a>
+      <a href="#contact" class="btn btn-outline">get in touch</a>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="container">
+    <div class="two-col">
+      <div class="reveal">
+        <p class="section-label">about</p>
+        <div class="about-meta">
+          <div class="meta-item">
+            <p class="meta-key">Current role</p>
+            <p class="meta-val">Software Engineer</p>
+          </div>
+          <div class="meta-item">
+            <p class="meta-key">Company</p>
+            <p class="meta-val">JPMorgan Chase &amp; Co.</p>
+          </div>
+          <div class="meta-item">
+            <p class="meta-key">Domain</p>
+            <p class="meta-val">CIB · Global Banking<br>Client Onboarding &amp; Servicing</p>
+          </div>
+          <div class="meta-item">
+            <p class="meta-key">Location</p>
+            <p class="meta-val">Bengaluru, India</p>
+          </div>
+        </div>
+      </div>
+      <div class="reveal">
+        <h2 class="about-role">Engineering at the intersection of finance, graphs, and AI.</h2>
+        <div class="about-body">
+          <p>
+            I build production systems that power client onboarding and servicing for one of the world's largest investment banks. My work sits at the intersection of complex data relationships, regulatory workflows, and modern engineering.
+          </p>
+          <p>
+            I've developed deep expertise in graph databases — using Neo4j to model and traverse intricate client relationship structures that would be unwieldy in traditional relational stores.
+          </p>
+          <p>
+            More recently, I've been focused on AI tooling and the Model Context Protocol (MCP) to build dashboards and developer tools that measurably increase team productivity. I believe the best engineers don't just write good code — they build systems that make everyone around them faster.
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills">
+  <div class="container">
+    <p class="section-label reveal">skills &amp; technologies</p>
+    <div class="skills-grid reveal">
+      <div class="skill-cell">
+        <p class="skill-cell-head">Frontend</p>
+        <ul class="skill-list">
+          <li class="featured">React</li>
+          <li>TypeScript</li>
+          <li>JavaScript (ES6+)</li>
+          <li>HTML / CSS</li>
+          <li>Dashboard design</li>
+        </ul>
+      </div>
+      <div class="skill-cell">
+        <p class="skill-cell-head">Backend</p>
+        <ul class="skill-list">
+          <li class="featured">Java Spring Boot</li>
+          <li>REST APIs</li>
+          <li>Microservices</li>
+          <li>Spring Security</li>
+        </ul>
+      </div>
+      <div class="skill-cell">
+        <p class="skill-cell-head">Data &amp; Graph</p>
+        <ul class="skill-list">
+          <li class="featured">Neo4j</li>
+          <li>Cypher query language</li>
+          <li>Graph data modelling</li>
+          <li>Relational databases</li>
+        </ul>
+      </div>
+      <div class="skill-cell">
+        <p class="skill-cell-head">AI &amp; Productivity</p>
+        <ul class="skill-list">
+          <li class="featured">Model Context Protocol</li>
+          <li>AI tool integration</li>
+          <li>Developer dashboards</li>
+          <li>2× productivity workflows</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects">
+  <div class="container">
+    <p class="section-label reveal">projects</p>
+    <div class="projects-placeholder reveal">
+      <p class="ph-icon">{ }</p>
+      <p>Projects coming soon — currently building.</p>
+      <p class="ph-sub">Check back or follow on <a href="https://github.com/akshprof06" target="_blank" style="color: var(--accent); text-decoration: none;">github.com/akshprof06</a></p>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="container">
+    <div class="contact-inner">
+      <div class="reveal">
+        <h2 class="contact-headline">Let's build something <em>meaningful</em>.</h2>
+        <p style="font-size:0.9rem; color: var(--ink-muted); line-height:1.7; max-width: 380px;">
+          Open to conversations about engineering, graph systems, AI tooling, or interesting problems in fintech.
+        </p>
+      </div>
+      <div class="reveal">
+        <div class="contact-links">
+          <a href="mailto:akshprof@gmail.com" class="contact-link">
+            <span class="cl-label">email</span>
+            akshprof@gmail.com
+          </a>
+          <a href="https://github.com/akshprof06" target="_blank" class="contact-link">
+            <span class="cl-label">github</span>
+            github.com/akshprof06
+          </a>
+          <a href="https://www.linkedin.com/in/akshara-s-pa-1120bb210" target="_blank" class="contact-link">
+            <span class="cl-label">linkedin</span>
+            linkedin.com/in/akshara-s-pa
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="container">
+    <p>© 2026 · Akshara S PA</p>
+    <p>Bengaluru, India</p>
+  </div>
+</footer>
+
+<script>
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.classList.add('visible');
+        observer.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
+
+  document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+</script>
+</body>
+</html>
